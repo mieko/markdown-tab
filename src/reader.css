@@ -1,0 +1,144 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fff;
+  --ink: #202733;
+  --muted: #5d6979;
+  --edge: #dde3ea;
+  --soft: #f4f6f9;
+  --link: #175fc0;
+  --keyword: #a92a52;
+  --string: #0a705c;
+  --symbol: #6e40ae;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  scroll-padding-top: 76px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #15181f;
+    --ink: #e0e5ed;
+    --muted: #a2adbe;
+    --edge: #333a48;
+    --soft: #20252f;
+    --link: #80baff;
+    --keyword: #ff91aa;
+    --string: #83dfc3;
+    --symbol: #ccabff;
+  }
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 17px/1.67 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+body > header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px clamp(12px, 3vw, 42px);
+  border-bottom: 1px solid var(--edge);
+  background: var(--paper);
+  font-size: 14px;
+}
+header > span {
+  padding: 0 6px;
+  color: white;
+  background: #205dc8;
+  font: 750 14px/24px -apple-system, sans-serif;
+  border-radius: 6px;
+}
+header strong, header small {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+header small { color: var(--muted); font-size: 13px }
+header div {
+  display: flex;
+  margin-left: auto;
+  background: var(--soft);
+  border-radius: 9px;
+  padding: 3px;
+}
+button {
+  font: 550 13px/26px -apple-system, sans-serif;
+  color: var(--muted);
+  border: none;
+  background: none;
+  white-space: nowrap;
+  padding: 0 13px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover { color: var(--link) }
+button[aria-pressed=true] {
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 1px 3px #0002, 0 0 0 1px var(--edge);
+}
+article, body > pre {
+  max-width: 80ch;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 56px) clamp(18px, 5vw, 52px) 15vh;
+  overflow-wrap: anywhere;
+}
+body > pre { font: 15px/1.65 var(--mono); max-width: 86ch }
+article > :first-child { margin-top: 0 }
+h1, h2, h3, h4, h5, h6 { margin: 1.65em 0 .65em; line-height: 1.25; letter-spacing: -.022em }
+h1, h2 { border-bottom: 1px solid var(--edge); padding-bottom: .32em }
+h1 { font-size: 2em; margin-top: 1.2em }
+h2 { font-size: 1.45em }
+h3 { font-size: 1.19em }
+h6 { color: var(--muted) }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .17em }
+a:hover { text-decoration-thickness: 2px }
+p, ul, ol, details, blockquote, article pre, table { margin: 0 0 1em }
+ul, ol { padding-left: 1.55em }
+li > ul, li > ol { margin-bottom: 0 }
+li + li { margin-top: .2em }
+li:has(> input[type=checkbox]:first-child) { list-style-type: none }
+li > input[type=checkbox] { margin-left: -1.4em; margin-right: .4em }
+hr { border: 0; border-top: 2px solid var(--edge); margin: 2em auto }
+blockquote { border-left: 4px solid var(--edge); padding: 0 1em; color: var(--muted) }
+code, kbd { background: var(--soft); padding: .16em .34em; border-radius: 5px; font: .88em var(--mono) }
+kbd { border: 1px solid var(--edge); border-bottom-width: 2px }
+article pre {
+  font: 14px/1.6 var(--mono);
+  tab-size: 4;
+  background: var(--soft);
+  padding: 16px 19px;
+  border-radius: 9px;
+  overflow: auto;
+  overflow-wrap: normal;
+}
+pre code { background: none; padding: 0; font: inherit }
+.hljs-comment, .hljs-quote { color: var(--muted); font-style: italic }
+.hljs-keyword, .hljs-selector-tag, .hljs-tag, .hljs-literal { color: var(--keyword) }
+.hljs-string, .hljs-regexp, .hljs-meta { color: var(--string) }
+.hljs-title, .hljs-built_in, .hljs-type { color: var(--symbol) }
+.hljs-number, .hljs-attr, .hljs-attribute, .hljs-name { color: var(--link) }
+img { max-width: 100%; height: auto }
+table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  overflow-wrap: normal;
+  font-size: .92em;
+}
+th, td { border: 1px solid var(--edge); padding: .47em .85em; vertical-align: top }
+th, tbody tr:nth-child(even) { background: var(--soft) }
+summary { cursor: pointer }
+@media (max-width: 600px) {
+  body { font-size: 16px }
+  header small { display: none }
+  button { padding-inline: 9px }
+  h1 { font-size: 1.7em }
+}
+@media print {
+  body > header { display: none }
+  article, body > pre { padding: 0; max-width: none }
+  article pre { white-space: pre-wrap; overflow-wrap: anywhere }
+}
