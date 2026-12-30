@@ -19,7 +19,8 @@ npm run build
 
 1. Open `chrome://extensions` and turn on **Developer mode**.
 2. Click **Load unpacked** and select the `dist` folder inside `markdown-tab`.
-3. [Try it on this README](https://raw.githubusercontent.com/mieko/markdown-tab/main/README.md).
+3. [Open the recipe from the screenshot](https://raw.githubusercontent.com/mieko/markdown-tab/main/pour-over.md)
+   and try switching between **Preview** and **Plain text**.
 
 For local files, open the extension's **Details**, turn on **Allow access to
 file URLs**, and drag a `.md` file into Chrome.
